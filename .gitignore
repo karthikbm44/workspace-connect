@@ -30,3 +30,7 @@ girl_child_story/
 
 # Office temp files
 ~$*
+
+# Kept locally, not in the repo
+presentations/
+WorkSpace_Connect_Plan.md

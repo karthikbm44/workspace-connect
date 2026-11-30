@@ -1,6 +1,6 @@
 # WorkSpace Connect
 
-Private team app for a small hybrid team: work mode and office presence (with an optional office-network check), a social feed, in-app notifications and a manager weekly report. Built from [`WorkSpace_Connect_Plan.md`](WorkSpace_Connect_Plan.md).
+Private team app for a small hybrid team: work mode and office presence (with an optional office-network check), a social feed, in-app notifications and a manager weekly report.
 
 - `backend/` – Java 21, Spring Boot 4.1, Spring Security, Spring Data JPA, Flyway, OpenAPI (modular monolith)
 - `frontend/` – React 19, Vite, Tailwind CSS
