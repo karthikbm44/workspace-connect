@@ -27,3 +27,6 @@ DEMO_CREDENTIALS.txt
 # Not part of the app
 .bob/
 girl_child_story/
+
+# Office temp files
+~$*
