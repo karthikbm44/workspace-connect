@@ -1,0 +1,29 @@
+# Build output
+target/
+dist/
+node_modules/
+
+# Local data (database files, uploaded images)
+data/
+*.mv.db
+*.trace.db
+
+# Secrets and local configuration
+.env
+.env.*
+*.pem
+*.key
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+*.log
+
+# Demo account passwords
+DEMO_CREDENTIALS.txt
+
+# Not part of the app
+.bob/
+girl_child_story/
