@@ -1,0 +1,96 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-11-26T16:12:54.300+05:30  INFO 32024 --- [workspace-connect] [           main] c.w.WorkspaceConnectApplication          : Starting WorkspaceConnectApplication v1.0.0 using Java 21.0.12.1 with PID 32024 (C:\Users\KarthikBM\.bob\playground\backend\target\workspace-connect-1.0.0.jar started by KarthikBM in C:\Users\KarthikBM\.bob\playground\backend)
+2026-11-26T16:12:54.306+05:30  INFO 32024 --- [workspace-connect] [           main] c.w.WorkspaceConnectApplication          : No active profile set, falling back to 1 default profile: "default"
+2026-11-26T16:12:55.611+05:30  INFO 32024 --- [workspace-connect] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-26T16:12:55.691+05:30  INFO 32024 --- [workspace-connect] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 65 ms. Found 7 JPA repository interfaces.
+2026-11-26T16:12:57.825+05:30  INFO 32024 --- [workspace-connect] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-11-26T16:12:57.893+05:30  INFO 32024 --- [workspace-connect] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-26T16:12:57.896+05:30  INFO 32024 --- [workspace-connect] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-26T16:12:58.011+05:30  INFO 32024 --- [workspace-connect] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 3617 ms
+2026-11-26T16:12:59.227+05:30  INFO 32024 --- [workspace-connect] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-26T16:13:00.210+05:30  INFO 32024 --- [workspace-connect] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:file:./data/workspace user=SA
+2026-11-26T16:13:00.220+05:30  INFO 32024 --- [workspace-connect] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-26T16:13:00.278+05:30  INFO 32024 --- [workspace-connect] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:file:./data/workspace (H2 2.4)
+2026-11-26T16:13:00.490+05:30  WARN 32024 --- [workspace-connect] [           main] o.f.c.internal.database.base.Database    : Using H2 2.4.240 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026-11-26T16:13:00.672+05:30  INFO 32024 --- [workspace-connect] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 4 migrations (execution time 00:00.106s)
+2026-11-26T16:13:00.720+05:30  INFO 32024 --- [workspace-connect] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 4
+2026-11-26T16:13:00.743+05:30  INFO 32024 --- [workspace-connect] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-11-26T16:13:01.144+05:30  INFO 32024 --- [workspace-connect] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-26T16:13:01.328+05:30  INFO 32024 --- [workspace-connect] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.13.Final
+2026-11-26T16:13:02.739+05:30  INFO 32024 --- [workspace-connect] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-26T16:13:03.019+05:30  INFO 32024 --- [workspace-connect] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:file:./data/workspace]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: workspace/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-26T16:13:06.306+05:30  INFO 32024 --- [workspace-connect] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-26T16:13:06.342+05:30  INFO 32024 --- [workspace-connect] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-26T16:13:06.631+05:30  INFO 32024 --- [workspace-connect] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-26T16:13:10.734+05:30  INFO 32024 --- [workspace-connect] [           main] c.w.zone.ZoneTokenService                : ZONE_SECRET is not set; generated a random zone-code key. Codes already on screen stop working after a restart and the display fetches a new one.
+2026-11-26T16:13:11.473+05:30  WARN 32024 --- [workspace-connect] [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: f2ad4253-d403-4fba-bc18-c355b74f2151
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-11-26T16:13:11.501+05:30  INFO 32024 --- [workspace-connect] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-11-26T16:13:13.561+05:30  INFO 32024 --- [workspace-connect] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-11-26T16:13:13.626+05:30  INFO 32024 --- [workspace-connect] [           main] c.w.WorkspaceConnectApplication          : Started WorkspaceConnectApplication in 19.899 seconds (process running for 20.625)
+2026-11-26T16:13:15.090+05:30  INFO 32024 --- [workspace-connect] [           main] c.workspaceconnect.demo.DemoDataSeeder   : Demo data ready (first run: false)
+2026-11-26T16:13:16.817+05:30  INFO 32024 --- [workspace-connect] [           main] c.w.demo.StreakDemoSeeder                : Streak demo data ready (752 office days)
+2026-11-26T16:13:16.860+05:30  WARN 32024 --- [workspace-connect] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-26T16:13:16.862+05:30  WARN 32024 --- [workspace-connect] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-11-26T16:25:45.134+05:30  INFO 32024 --- [workspace-connect] [0.1-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-26T16:25:45.136+05:30  INFO 32024 --- [workspace-connect] [0.1-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-26T16:25:45.138+05:30  INFO 32024 --- [workspace-connect] [0.1-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-11-26T21:59:19.037+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h13s922ms987µs600ns).
+2026-11-27T02:20:38.475+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2h14m16s274ms425µs900ns).
+2026-11-27T08:49:55.528+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=4h19m44s655ms457µs400ns).
+2026-11-27T10:29:32.198+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h39m9s979ms962µs900ns).
+2026-11-27T15:28:29.524+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2h35m25s104ms952µs500ns).
+2026-11-27T16:48:30.869+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=3m242ms802µs500ns).
+2026-11-27T21:00:32.069+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h19m58s402ms765µs300ns).
+2026-11-28T05:06:46.428+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5h18m11s620ms388µs900ns).
+2026-11-28T08:31:47.015+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=3h24m34s11ms958µs).
+2026-11-28T13:15:52.174+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=4h26m4s899ms764µs600ns).
+2026-11-28T18:56:18.775+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=4h48m25s752ms39µs301ns).
+2026-11-30T10:47:27.370+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1d15h50m42s719ms420µs300ns).
+2026-11-30T11:23:46.143+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=48s208ms297µs100ns).
+2026-11-30T11:27:12.080+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=3m25s952ms540µs800ns).
+2026-11-30T11:58:36.164+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=13m53s817ms550µs300ns).
+2026-11-30T14:02:19.206+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=43m41s543ms253µs500ns).
+2026-11-30T14:43:51.844+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=7m32s339ms462µs400ns).
+2026-11-30T14:46:50.825+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m28s975ms784µs100ns).
+2026-11-30T15:43:32.587+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=6m11s185ms809µs600ns).
+2026-11-30T15:55:49.149+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=12m16s563ms400µs100ns).
+2026-11-30T19:52:17.589+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=3h23m57s894ms492µs500ns).
+2026-11-30T22:49:22.081+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m33s801ms334µs800ns).
+2026-11-30T23:07:43.273+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=7m50s951ms777µs900ns).
+2026-12-01T02:59:07.511+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2h12m52s692ms249µs100ns).
+2026-12-01T11:54:57.660+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=8h55m24s329ms179µs).
+2026-12-01T15:09:05.580+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h3m58s546ms83µs700ns).
+2026-12-01T15:25:31.634+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=6m55s342ms438µs400ns).
+2026-12-01T15:31:09.473+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m37s839ms10µs).
+2026-12-01T16:38:30.087+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=11m49s582ms707µs300ns).
+2026-12-01T17:32:11.580+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=53m41s640ms497µs699ns).
+2026-12-01T19:51:46.578+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h47m4s517ms358µs200ns).
+2026-12-01T21:35:04.301+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m16s250ms156µs399ns).
+2026-12-01T23:53:19.681+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h54m44s790ms217µs100ns).
+2026-12-02T06:17:29.177+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=4h5m33s864ms64µs900ns).
+2026-12-02T11:04:00.460+05:30  WARN 32024 --- [workspace-connect] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=4h46m5s569ms642µs400ns).

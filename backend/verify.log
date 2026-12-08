@@ -1,0 +1,138 @@
+14:20:57.019 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.workspaceconnect.streak.StreakIntegrationTest]: StreakIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+14:20:57.149 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.workspaceconnect.WorkspaceConnectApplication for test class com.workspaceconnect.streak.StreakIntegrationTest
+14:20:57.234 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.workspaceconnect.streak.StreakIntegrationTest]: StreakIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+14:20:57.234 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.workspaceconnect.WorkspaceConnectApplication for test class com.workspaceconnect.streak.StreakIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-11-19T14:20:57.611+05:30  INFO 13912 --- [workspace-connect] [           main] c.w.streak.StreakIntegrationTest         : Starting StreakIntegrationTest using Java 21.0.12.1 with PID 13912 (started by KarthikBM in C:\Users\KarthikBM\.bob\playground\backend)
+2026-11-19T14:20:57.611+05:30  INFO 13912 --- [workspace-connect] [           main] c.w.streak.StreakIntegrationTest         : No active profile set, falling back to 1 default profile: "default"
+2026-11-19T14:20:58.611+05:30  INFO 13912 --- [workspace-connect] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-19T14:20:58.704+05:30  INFO 13912 --- [workspace-connect] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 86 ms. Found 7 JPA repository interfaces.
+2026-11-19T14:20:59.493+05:30  INFO 13912 --- [workspace-connect] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-19T14:20:59.661+05:30  INFO 13912 --- [workspace-connect] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:wscstreak user=SA
+2026-11-19T14:20:59.661+05:30  INFO 13912 --- [workspace-connect] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-19T14:20:59.677+05:30  INFO 13912 --- [workspace-connect] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:wscstreak (H2 2.4)
+2026-11-19T14:20:59.729+05:30  WARN 13912 --- [workspace-connect] [           main] o.f.c.internal.database.base.Database    : Using H2 2.4.240 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026-11-19T14:20:59.777+05:30  INFO 13912 --- [workspace-connect] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-11-19T14:20:59.779+05:30  INFO 13912 --- [workspace-connect] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 4 migrations (execution time 00:00.029s)
+2026-11-19T14:20:59.794+05:30  INFO 13912 --- [workspace-connect] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-11-19T14:20:59.841+05:30  INFO 13912 --- [workspace-connect] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-11-19T14:20:59.860+05:30  INFO 13912 --- [workspace-connect] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - init"
+2026-11-19T14:20:59.896+05:30  INFO 13912 --- [workspace-connect] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - registration approval"
+2026-11-19T14:20:59.910+05:30  INFO 13912 --- [workspace-connect] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - office network remove desks"
+2026-11-19T14:20:59.913+05:30  INFO 13912 --- [workspace-connect] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - zone check in"
+2026-11-19T14:20:59.926+05:30  INFO 13912 --- [workspace-connect] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 4 migrations to schema "public", now at version v4 (execution time 00:00.042s)
+2026-11-19T14:21:00.100+05:30  INFO 13912 --- [workspace-connect] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-19T14:21:00.175+05:30  INFO 13912 --- [workspace-connect] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.13.Final
+2026-11-19T14:21:00.682+05:30  INFO 13912 --- [workspace-connect] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-19T14:21:00.777+05:30  INFO 13912 --- [workspace-connect] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:wscstreak]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: wscstreak/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-19T14:21:01.857+05:30  INFO 13912 --- [workspace-connect] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-19T14:21:01.857+05:30  INFO 13912 --- [workspace-connect] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-19T14:21:01.986+05:30  INFO 13912 --- [workspace-connect] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-19T14:21:02.917+05:30  WARN 13912 --- [workspace-connect] [           main] c.workspaceconnect.security.JwtService   : JWT_SECRET is not set; generated a random signing key. Sessions will not survive a restart.
+2026-11-19T14:21:03.503+05:30  INFO 13912 --- [workspace-connect] [           main] c.w.zone.ZoneTokenService                : ZONE_SECRET is not set; generated a random zone-code key. Codes already on screen stop working after a restart and the display fetches a new one.
+2026-11-19T14:21:03.884+05:30  WARN 13912 --- [workspace-connect] [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 6a5b8f19-8d2b-4390-bf65-cb7314b1f502
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-11-19T14:21:03.898+05:30  INFO 13912 --- [workspace-connect] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-11-19T14:21:05.144+05:30  INFO 13912 --- [workspace-connect] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-19T14:21:05.145+05:30  INFO 13912 --- [workspace-connect] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-19T14:21:05.150+05:30  INFO 13912 --- [workspace-connect] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 5 ms
+2026-11-19T14:21:05.432+05:30  INFO 13912 --- [workspace-connect] [           main] c.w.streak.StreakIntegrationTest         : Started StreakIntegrationTest in 8.138 seconds (process running for 9.629)
+2026-11-19T14:21:05.443+05:30  WARN 13912 --- [workspace-connect] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-19T14:21:05.444+05:30  WARN 13912 --- [workspace-connect] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (C:\Users\KarthikBM\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.15\byte-buddy-agent-1.18.15.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-11-19T14:21:10.697+05:30  INFO 13912 --- [workspace-connect] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.workspaceconnect.WorkspaceConnectIntegrationTest]: WorkspaceConnectIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-19T14:21:10.817+05:30  INFO 13912 --- [workspace-connect] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.workspaceconnect.WorkspaceConnectApplication for test class com.workspaceconnect.WorkspaceConnectIntegrationTest
+2026-11-19T14:21:10.825+05:30  INFO 13912 --- [workspace-connect] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.workspaceconnect.WorkspaceConnectIntegrationTest]: WorkspaceConnectIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-19T14:21:10.825+05:30  INFO 13912 --- [workspace-connect] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.workspaceconnect.WorkspaceConnectApplication for test class com.workspaceconnect.WorkspaceConnectIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-11-19T14:21:10.859+05:30  INFO 13912 --- [workspace-connect] [           main] c.w.WorkspaceConnectIntegrationTest      : Starting WorkspaceConnectIntegrationTest using Java 21.0.12.1 with PID 13912 (started by KarthikBM in C:\Users\KarthikBM\.bob\playground\backend)
+2026-11-19T14:21:10.859+05:30  INFO 13912 --- [workspace-connect] [           main] c.w.WorkspaceConnectIntegrationTest      : No active profile set, falling back to 1 default profile: "default"
+2026-11-19T14:21:14.076+05:30  INFO 13912 --- [workspace-connect] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-19T14:21:14.091+05:30  INFO 13912 --- [workspace-connect] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 17 ms. Found 7 JPA repository interfaces.
+2026-11-19T14:21:14.175+05:30  INFO 13912 --- [workspace-connect] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-11-19T14:21:14.175+05:30  INFO 13912 --- [workspace-connect] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:wsc user=SA
+2026-11-19T14:21:14.175+05:30  INFO 13912 --- [workspace-connect] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-11-19T14:21:14.175+05:30  INFO 13912 --- [workspace-connect] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:wsc (H2 2.4)
+2026-11-19T14:21:14.191+05:30  WARN 13912 --- [workspace-connect] [           main] o.f.c.internal.database.base.Database    : Using H2 2.4.240 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026-11-19T14:21:14.289+05:30  INFO 13912 --- [workspace-connect] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-11-19T14:21:14.289+05:30  INFO 13912 --- [workspace-connect] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 4 migrations (execution time 00:00.093s)
+2026-11-19T14:21:14.289+05:30  INFO 13912 --- [workspace-connect] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-11-19T14:21:14.289+05:30  INFO 13912 --- [workspace-connect] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-11-19T14:21:14.289+05:30  INFO 13912 --- [workspace-connect] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - init"
+2026-11-19T14:21:14.305+05:30  INFO 13912 --- [workspace-connect] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - registration approval"
+2026-11-19T14:21:14.331+05:30  INFO 13912 --- [workspace-connect] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - office network remove desks"
+2026-11-19T14:21:14.349+05:30  INFO 13912 --- [workspace-connect] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - zone check in"
+2026-11-19T14:21:14.349+05:30  INFO 13912 --- [workspace-connect] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 4 migrations to schema "public", now at version v4 (execution time 00:00.032s)
+2026-11-19T14:21:14.373+05:30  INFO 13912 --- [workspace-connect] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-19T14:21:14.375+05:30  INFO 13912 --- [workspace-connect] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-19T14:21:14.391+05:30  INFO 13912 --- [workspace-connect] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:wsc]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: wsc/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-19T14:21:14.441+05:30  INFO 13912 --- [workspace-connect] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-19T14:21:14.441+05:30  INFO 13912 --- [workspace-connect] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-19T14:21:14.491+05:30  WARN 13912 --- [workspace-connect] [           main] c.workspaceconnect.security.JwtService   : JWT_SECRET is not set; generated a random signing key. Sessions will not survive a restart.
+2026-11-19T14:21:14.725+05:30  INFO 13912 --- [workspace-connect] [           main] c.w.zone.ZoneTokenService                : ZONE_SECRET is not set; generated a random zone-code key. Codes already on screen stop working after a restart and the display fetches a new one.
+2026-11-19T14:21:14.791+05:30  WARN 13912 --- [workspace-connect] [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: f9fa61d6-3e6a-4627-bad9-97ba040d887d
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-11-19T14:21:14.791+05:30  INFO 13912 --- [workspace-connect] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-11-19T14:21:14.941+05:30  INFO 13912 --- [workspace-connect] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-19T14:21:14.941+05:30  INFO 13912 --- [workspace-connect] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-19T14:21:14.941+05:30  INFO 13912 --- [workspace-connect] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-19T14:21:14.976+05:30  INFO 13912 --- [workspace-connect] [           main] c.w.WorkspaceConnectIntegrationTest      : Started WorkspaceConnectIntegrationTest in 4.151 seconds (process running for 19.174)
+2026-11-19T14:21:14.976+05:30  WARN 13912 --- [workspace-connect] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-19T14:21:14.976+05:30  WARN 13912 --- [workspace-connect] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-11-19T14:21:31.113+05:30  INFO 13912 --- [workspace-connect] [           main] c.w.zone.ZoneTokenService                : ZONE_SECRET is not set; generated a random zone-code key. Codes already on screen stop working after a restart and the display fetches a new one.
+2026-11-19T14:21:31.115+05:30  INFO 13912 --- [workspace-connect] [           main] c.w.zone.ZoneTokenService                : ZONE_SECRET is not set; generated a random zone-code key. Codes already on screen stop working after a restart and the display fetches a new one.
+2026-11-19T14:21:31.115+05:30  INFO 13912 --- [workspace-connect] [           main] c.w.zone.ZoneTokenService                : ZONE_SECRET is not set; generated a random zone-code key. Codes already on screen stop working after a restart and the display fetches a new one.
+2026-11-19T14:21:31.117+05:30  INFO 13912 --- [workspace-connect] [           main] c.w.zone.ZoneTokenService                : ZONE_SECRET is not set; generated a random zone-code key. Codes already on screen stop working after a restart and the display fetches a new one.

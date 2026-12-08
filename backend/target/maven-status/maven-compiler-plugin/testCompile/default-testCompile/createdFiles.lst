@@ -1,0 +1,8 @@
+com\workspaceconnect\zone\ZoneTokenServiceTest.class
+com\workspaceconnect\streak\StreakIntegrationTest.class
+com\workspaceconnect\zone\ZoneTokenServiceTest$MutableClock.class
+com\workspaceconnect\streak\StreakIntegrationTest$Account.class
+com\workspaceconnect\WorkspaceConnectIntegrationTest$Account.class
+com\workspaceconnect\WorkspaceConnectIntegrationTest.class
+com\workspaceconnect\auth\PasswordResetIntegrationTest.class
+com\workspaceconnect\streak\StreakCalculatorTest.class

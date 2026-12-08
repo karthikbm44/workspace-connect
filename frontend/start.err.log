@@ -1,0 +1,15 @@
+[2m2:13:45 pm[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/users/me[39m
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2017:16)
+[2m2:13:45 pm[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/users/me[39m
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2017:16)
+[2m2:59:07 pm[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/zone/token[39m
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2017:16)
+[2m2:59:13 pm[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/zone/token[39m
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2017:16)
+[2m2:59:19 pm[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/zone/token[39m
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2017:16)
