@@ -1,0 +1,23 @@
+﻿# Dependencies / build output
+node_modules/
+frontend/dist/
+backend/target/
+
+# Logs
+*.log
+logs/
+
+# Local data (database, backups, uploads)
+backend/data/
+
+# Secrets / local config
+backend/config/application.yml
+.env
+.env.*
+
+# Editor / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

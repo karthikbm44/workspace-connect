@@ -1,0 +1,29 @@
+# Copy this file to backend/config/application.yml and fill in real values.
+# backend/config/application.yml is ignored by git, so credentials are never committed.
+# GMAIL: enable 2-step verification, then create an "App Password" and use it as the password.
+spring:
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: your-account@gmail.com
+    password: CHANGE_ME   # supply via secret store / env var, never commit
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          ssl:
+            protocols: TLSv1.2 TLSv1.3
+          connectiontimeout: 10000
+          writetimeout: 10000
+          timeout: 10000
+
+app:
+  mail:
+    from: your-account@gmail.com
+  # Address users open the app at; reset links in emails start with this.
+  public-url: http://localhost:4173
+  zone:
+    token-seconds: 10
