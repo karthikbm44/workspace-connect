@@ -1,12 +1,18 @@
 spring:
   application:
     name: workspace-connect
+  config:
+    # Optional local .env (KEY=value lines) in the working directory, e.g. backend/.env. Git-ignored.
+    # Real environment variables still take precedence over values in this file.
+    import: optional:file:./.env[.properties]
   datasource:
-    # Local development defaults to an embedded H2 file database in PostgreSQL mode.
-    # For any shared/production deployment set DB_URL (jdbc:postgresql://...), DB_USERNAME, DB_PASSWORD.
-    url: ${DB_URL:jdbc:h2:file:./data/workspace;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE}
-    username: ${DB_USERNAME:sa}
-    password: ${DB_PASSWORD:}
+    # Defaults to the Supabase Postgres database (direct connection, TLS required).
+    # DB_PASSWORD has no default and MUST be set as an environment variable.
+    # On IPv4-only networks override DB_URL/DB_USERNAME with the Supabase Session pooler values
+    # (host aws-0-<region>.pooler.supabase.com, username postgres.<project-ref>).
+    url: ${DB_URL:jdbc:postgresql://db.jwraestohmifiikphedx.supabase.co:5432/postgres?sslmode=require}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
   jpa:
     open-in-view: false
     hibernate:
