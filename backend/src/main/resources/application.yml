@@ -13,6 +13,11 @@ spring:
     url: ${DB_URL:jdbc:postgresql://db.jwraestohmifiikphedx.supabase.co:5432/postgres?sslmode=require}
     username: ${DB_USERNAME:postgres}
     password: ${DB_PASSWORD}
+    hikari:
+      # The Supabase session pooler allows only ~15 clients in total; keep this small so a rolling deploy
+      # (old + new instance) never exhausts it. Override with DB_POOL_SIZE if the pooler limit is raised.
+      maximum-pool-size: ${DB_POOL_SIZE:4}
+      minimum-idle: 1
   jpa:
     open-in-view: false
     hibernate:
