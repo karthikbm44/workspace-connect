@@ -23,5 +23,23 @@ echo "--- /etc/hosts"; cat /etc/hosts || true
 echo "--- local IPv4 addresses (/proc/net/fib_trie)"; grep -E '/32 host LOCAL' -B1 /proc/net/fib_trie 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+' | sort -u || true
 echo "--- end diagnostics"
 
+# Diagnostics: after startup, print which local address:port pairs are in LISTEN state (/proc/net/tcp, state 0A).
+# Addresses are little-endian hex, e.g. 9BA81B0A:2710 = 10.27.168.155:10000. Network layout only, no secrets.
+print_listeners() {
+  echo "--- listening sockets (ipv4)"
+  while read -r _sl laddr _remote state _rest; do
+    [ "$state" = "0A" ] || continue
+    hexip="${laddr%%:*}"
+    hexport="${laddr##*:}"
+    a=$(printf '%d' "0x$(echo "$hexip" | cut -c7-8)")
+    b=$(printf '%d' "0x$(echo "$hexip" | cut -c5-6)")
+    c=$(printf '%d' "0x$(echo "$hexip" | cut -c3-4)")
+    d=$(printf '%d' "0x$(echo "$hexip" | cut -c1-2)")
+    echo "LISTEN ${a}.${b}.${c}.${d}:$(printf '%d' "0x${hexport}")"
+  done < /proc/net/tcp || true
+  echo "--- end listening sockets"
+}
+( sleep 110; print_listeners; sleep 90; print_listeners ) &
+
 # Memory-lean settings for small instances (512 MB): smaller heap share, single-threaded GC, small thread stacks.
 exec java -XX:MaxRAMPercentage=50 -XX:+UseSerialGC -Xss512k -XX:TieredStopAtLevel=1 -jar /app/app.jar
