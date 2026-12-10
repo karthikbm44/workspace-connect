@@ -18,4 +18,5 @@ fi
 export SERVER_ADDRESS="$IP"
 export SERVER_PORT="${PORT:-8080}"
 
-exec java -XX:MaxRAMPercentage=70 -jar /app/app.jar
+# Memory-lean settings for small instances (512 MB): smaller heap share, single-threaded GC, small thread stacks.
+exec java -XX:MaxRAMPercentage=50 -XX:+UseSerialGC -Xss512k -XX:TieredStopAtLevel=1 -jar /app/app.jar
