@@ -23,20 +23,30 @@ echo "--- /etc/hosts"; cat /etc/hosts || true
 echo "--- local IPv4 addresses (/proc/net/fib_trie)"; grep -E '/32 host LOCAL' -B1 /proc/net/fib_trie 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+' | sort -u || true
 echo "--- end diagnostics"
 
-# Diagnostics: after startup, print which local address:port pairs are in LISTEN state (/proc/net/tcp, state 0A).
-# Addresses are little-endian hex, e.g. 9BA81B0A:2710 = 10.27.168.155:10000. Network layout only, no secrets.
+# Diagnostics: after startup, print which local address:port pairs are in LISTEN state (state 0A).
+# /proc/net/tcp holds IPv4 sockets, /proc/net/tcp6 holds IPv6 sockets (Java often opens dual-stack IPv6 sockets,
+# so IPv4 binds can show up there as IPv4-mapped ::ffff:a.b.c.d). Addresses are little-endian hex,
+# e.g. 9BA81B0A:2710 = 10.27.168.155:10000. Network layout only, no secrets.
+hex_ipv4() {
+  printf '%d.%d.%d.%d' "0x$(echo "$1" | cut -c7-8)" "0x$(echo "$1" | cut -c5-6)" \
+    "0x$(echo "$1" | cut -c3-4)" "0x$(echo "$1" | cut -c1-2)"
+}
 print_listeners() {
-  echo "--- listening sockets (ipv4)"
+  echo "--- listening sockets"
+  while read -r _sl laddr _remote state _rest; do
+    [ "$state" = "0A" ] || continue
+    echo "LISTEN ipv4 $(hex_ipv4 "${laddr%%:*}"):$(printf '%d' "0x${laddr##*:}")"
+  done < /proc/net/tcp || true
   while read -r _sl laddr _remote state _rest; do
     [ "$state" = "0A" ] || continue
     hexip="${laddr%%:*}"
-    hexport="${laddr##*:}"
-    a=$(printf '%d' "0x$(echo "$hexip" | cut -c7-8)")
-    b=$(printf '%d' "0x$(echo "$hexip" | cut -c5-6)")
-    c=$(printf '%d' "0x$(echo "$hexip" | cut -c3-4)")
-    d=$(printf '%d' "0x$(echo "$hexip" | cut -c1-2)")
-    echo "LISTEN ${a}.${b}.${c}.${d}:$(printf '%d' "0x${hexport}")"
-  done < /proc/net/tcp || true
+    port="$(printf '%d' "0x${laddr##*:}")"
+    case "$hexip" in
+      00000000000000000000000000000000) echo "LISTEN ipv6 [::] (all interfaces):${port}" ;;
+      0000000000000000FFFF0000????????) echo "LISTEN ipv6 ::ffff:$(hex_ipv4 "$(echo "$hexip" | cut -c25-32)"):${port}" ;;
+      *) echo "LISTEN ipv6 raw=${hexip}:${port}" ;;
+    esac
+  done < /proc/net/tcp6 || true
   echo "--- end listening sockets"
 }
 ( sleep 110; print_listeners; sleep 90; print_listeners ) &
