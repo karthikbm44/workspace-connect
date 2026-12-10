@@ -1,0 +1,87 @@
+spring:
+  application:
+    name: workspace-connect
+  config:
+    # Optional local .env (KEY=value lines) in the working directory, e.g. backend/.env. Git-ignored.
+    # Real environment variables still take precedence over values in this file.
+    import: optional:file:./.env[.properties]
+  datasource:
+    # Defaults to the Supabase Postgres database (direct connection, TLS required).
+    # DB_PASSWORD has no default and MUST be set as an environment variable.
+    # On IPv4-only networks override DB_URL/DB_USERNAME with the Supabase Session pooler values
+    # (host aws-0-<region>.pooler.supabase.com, username postgres.<project-ref>).
+    url: ${DB_URL:jdbc:postgresql://db.jwraestohmifiikphedx.supabase.co:5432/postgres?sslmode=require}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+server:
+  # Bind to loopback only; put an approved TLS-terminating reverse proxy in front for real deployments.
+  address: 127.0.0.1
+  port: 8080
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  # Office timezone defines date boundaries for attendance and reports (IANA id).
+  office-timezone: ${OFFICE_TIMEZONE:UTC}
+  jwt:
+    # Base64-encoded secret, at least 32 bytes. If empty, a random key is generated at startup
+    # (sessions are invalidated on restart). Always set JWT_SECRET for shared deployments.
+    secret: ${JWT_SECRET:}
+    ttl: PT8H
+    # Cookie "Secure" flag. Keep true; browsers accept it on http://localhost.
+    cookie-secure: ${COOKIE_SECURE:true}
+  storage:
+    directory: ${IMAGE_DIR:./data/images}
+    max-image-bytes: 5242880
+  office-network:
+    # Comma-separated CIDR ranges of the office network as seen by this server, e.g. 203.0.113.0/24 or 192.168.1.0/24.
+    # Empty = office-network verification is not configured.
+    allowed-cidrs: ${OFFICE_NETWORK_CIDRS:}
+    # Read the client address from X-Forwarded-For (last entry). Enable ONLY behind a reverse proxy you control.
+    trust-forwarded-for: ${TRUST_FORWARDED_FOR:false}
+  registration:
+    # Comma-separated email domains allowed to request an account (e.g. example.com,example.org). Empty = any.
+    allowed-domains: ${REGISTRATION_ALLOWED_DOMAINS:}
+  zone:
+    # The designated work area. Employees verify they are in it by scanning the rotating code on the zone display.
+    name: ${ZONE_NAME:BMW area}
+    # How long a displayed code stays valid. The display refreshes at half this interval (e.g. 10s valid = 5s rotation).
+    token-seconds: ${ZONE_TOKEN_SECONDS:10}
+    # Optional base64 key (>= 32 bytes) for signing codes. Random per start if empty.
+    secret: ${ZONE_SECRET:}
+  streak:
+    # Company holidays, comma-separated yyyy-MM-dd (e.g. 2026-01-26,2026-08-15). They are not working days:
+    # they never break a streak and never count towards one. Saturdays and Sundays are always skipped.
+    holidays: ${STREAK_HOLIDAYS:}
+  demo:
+    # Showcase data (sample users, attendance, posts). Off by default. Credentials are written to the file below.
+    enabled: ${DEMO_DATA:false}
+    # Also needs enabled=true. Rewrites the demo staff's attendance for the last months to showcase streaks.
+    streaks: ${DEMO_STREAKS:false}
+    credentials-file: ${DEMO_CREDENTIALS_FILE:../DEMO_CREDENTIALS.txt}
+  bootstrap:
+    # Optional: creates the first ADMIN account when the users table is empty.
+    admin-email: ${BOOTSTRAP_ADMIN_EMAIL:}
+    admin-password: ${BOOTSTRAP_ADMIN_PASSWORD:}
+    admin-name: ${BOOTSTRAP_ADMIN_NAME:Administrator}

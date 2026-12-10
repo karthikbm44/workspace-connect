@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+/* Mobile: 16px form text stops iOS from zooming in on focus; larger tap targets; no sideways scroll. */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  button,
+  select,
+  input:not([type="checkbox"]):not([type="radio"]) {
+    min-height: 40px;
+  }
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
