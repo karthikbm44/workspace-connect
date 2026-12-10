@@ -15,7 +15,8 @@ if [ -z "$IP" ]; then
   exit 1
 fi
 
-export SERVER_ADDRESS="$IP"
+# SERVER_ADDRESS can be set in the Render environment (e.g. 127.0.0.1) to override the detected private IP.
+export SERVER_ADDRESS="${SERVER_ADDRESS:-$IP}"
 export SERVER_PORT="${PORT:-8080}"
 echo "Binding server to ${SERVER_ADDRESS}:${SERVER_PORT}"
 # Diagnostics (network layout only, no secrets): which addresses does this container really have?
