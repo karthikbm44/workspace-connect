@@ -1,5 +1,53 @@
 @import "tailwindcss";
 
+/*
+ * Cross-browser colours: Tailwind v4 defaults to oklch(), which older browsers
+ * (e.g. Amazon Silk on Fire HD 8 7th gen, old Android WebViews) ignore, leaving
+ * buttons with no background. Plain hex values render identically everywhere.
+ */
+@theme {
+  --color-orange-100: #ffedd5;
+  --color-orange-800: #9a3412;
+  --color-amber-50: #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-300: #fcd34d;
+  --color-amber-700: #b45309;
+  --color-amber-800: #92400e;
+  --color-amber-900: #78350f;
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-emerald-800: #065f46;
+  --color-sky-100: #e0f2fe;
+  --color-sky-800: #075985;
+  --color-indigo-100: #e0e7ff;
+  --color-indigo-500: #6366f1;
+  --color-indigo-600: #4f46e5;
+  --color-indigo-700: #4338ca;
+  --color-violet-100: #ede9fe;
+  --color-violet-800: #5b21b6;
+  --color-rose-50: #fff1f2;
+  --color-rose-100: #ffe4e6;
+  --color-rose-300: #fda4af;
+  --color-rose-600: #e11d48;
+  --color-rose-700: #be123c;
+  --color-rose-800: #9f1239;
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+}
+
 /* Mobile: 16px form text stops iOS from zooming in on focus; larger tap targets; no sideways scroll. */
 @media (max-width: 767px) {
   input,
