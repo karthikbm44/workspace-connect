@@ -241,6 +241,24 @@ describe('app', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('This code has expired')
   })
 
+  it('asks to confirm before checking out from a scanned zone link, and sends nothing until confirmed', async () => {
+    const out = vi.fn(() => ({ body: { id: 9, status: 'COMPLETED', checkOutAt: '2026-03-02T17:00:00Z' } }))
+    globalThis.fetch = mockFetch({
+      'GET /api/users/me': () => ({ body: employee }),
+      ...homeRoutes,
+      'GET /api/attendance/me/today': () => ({ body: { id: 9, status: 'CHECKED_IN', checkInAt: '2026-03-02T09:00:00Z' } }),
+      'POST /api/zone/check-out': out,
+    })
+    renderApp('/zone/check-in?t=55.sig')
+    expect(await screen.findByText('Do you want to check out now?')).toBeInTheDocument()
+    expect(out).not.toHaveBeenCalled()
+    await userEvent.click(screen.getByRole('button', { name: 'Yes, check out' }))
+    expect(await screen.findByText('You’re checked out')).toBeInTheDocument()
+    expect(out).toHaveBeenCalledTimes(1)
+    const call = globalThis.fetch.mock.calls.find(([u]) => u === '/api/zone/check-out')
+    expect(JSON.parse(call[1].body)).toEqual({ token: '55.sig' })
+  })
+
   it('sends signed-out people to login and back to the zone check-in afterwards', async () => {
     let loggedIn = false
     const post = vi.fn(() => ({ body: { id: 9, status: 'CHECKED_IN', checkInAt: '2026-03-02T09:00:00Z' } }))
