@@ -1,16 +1,34 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { api } from '../api'
-import { Card, ErrorText, fmtTime } from '../ui'
+import { btn, Card, ErrorText, fmtTime } from '../ui'
 
 /** Landing page for the QR code. Sends the scanned token to the server, which checks it is still valid. */
 export default function ZoneCheckIn() {
   const [params] = useSearchParams()
   const navigate = useNavigate()
   const token = params.get('t')
+  const scannedToken = useRef(token) // the address is cleaned right away, so keep the code for the confirm step
   const [result, setResult] = useState(null)
   const [error, setError] = useState('')
+  const [confirming, setConfirming] = useState(false)
+  const [busy, setBusy] = useState(false)
   const sent = useRef(false)
+
+  function checkOut() {
+    setBusy(true)
+    api
+      .post('/api/zone/check-out', { token: scannedToken.current })
+      .then((r) => {
+        setConfirming(false)
+        setResult(r)
+      })
+      .catch((e) => {
+        setConfirming(false)
+        setError(e.message)
+      })
+      .finally(() => setBusy(false))
+  }
 
   useEffect(() => {
     if (sent.current) return
@@ -22,10 +40,14 @@ export default function ZoneCheckIn() {
     api
       .get('/api/attendance/me/today')
       .then((session) => {
-        const endpoint = session?.status === 'CHECKED_IN' ? '/api/zone/check-out' : '/api/zone/check-in'
-        return api.post(endpoint, { token })
+        if (session?.status === 'CHECKED_IN') {
+          // Ask before checking out; nothing is sent until the person confirms.
+          setConfirming(true)
+          return null
+        }
+        return api.post('/api/zone/check-in', { token })
       })
-      .then(setResult)
+      .then((r) => r && setResult(r))
       .catch((e) => setError(e.message))
     navigate('/zone/check-in', { replace: true })
   }, [token, navigate])
@@ -35,7 +57,17 @@ export default function ZoneCheckIn() {
   return (
     <div className="mx-auto max-w-md pt-6">
       <Card title={isCheckout ? 'Work zone check-out' : 'Work zone check-in'}>
-        {!result && !error && <p className="text-sm text-slate-600">Verifying code…</p>}
+        {!result && !error && !confirming && <p className="text-sm text-slate-600">Verifying code…</p>}
+        {confirming && (
+          <div className="space-y-3">
+            <p className="text-base font-semibold text-slate-800">Do you want to check out now?</p>
+            <p className="text-sm text-slate-600">The code was read. Confirm to end your day in the office.</p>
+            <div className="flex gap-2">
+              <button className={btn} disabled={busy} onClick={checkOut}>Yes, check out</button>
+              <Link to="/" className="rounded border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-100">Cancel</Link>
+            </div>
+          </div>
+        )}
         {result && (
           <div className="space-y-2">
             {isCheckout ? (

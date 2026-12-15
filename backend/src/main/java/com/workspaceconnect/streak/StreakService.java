@@ -62,11 +62,14 @@ public class StreakService {
                         boolean me) {
     }
 
-    /** {@code days} is the number of working days of the month that have been decided. */
+    /** {@code days} is the number of working days in the whole month (holidays excluded). */
     public record Month(String month, int days, boolean closed, List<Entry> entries) {
     }
 
-    /** The current week, Monday to Sunday ({@code start} and {@code end} are dates). */
+    /**
+     * The current week, Monday to Sunday ({@code start} and {@code end} are dates). {@code days} is the number of
+     * working days in the whole week (5, fewer when there are holidays).
+     */
     public record Week(String start, String end, int days, List<Entry> entries) {
     }
 
@@ -269,10 +272,19 @@ public class StreakService {
         return s.getCheckInAt() != null && s.getCheckOutAt() != null && s.getStatus() == AttendanceStatus.COMPLETED;
     }
 
-    /** Working days decided so far in the period. Today counts as a day here, so nobody has more days than this. */
+    /** All working days in the whole period (Monday to Friday minus holidays), not only the ones passed so far. */
     private int decided(LocalDate from, LocalDate periodEnd, LocalDate today) {
-        LocalDate to = periodEnd.isBefore(today) ? periodEnd : today;
-        return StreakCalculator.tally(cal, Set.of(today), from, to, today).days();
+        return workingDays(from, periodEnd);
+    }
+
+    private int workingDays(LocalDate from, LocalDate to) {
+        int n = 0;
+        for (LocalDate d = from; !d.isAfter(to); d = d.plusDays(1)) {
+            if (cal.isWorkday(d)) {
+                n++;
+            }
+        }
+        return n;
     }
 
     private Month closedMonth(YearMonth ym, LocalDate today, Days data, List<User> people, Long viewer) {
@@ -355,7 +367,7 @@ public class StreakService {
                 new Badge("UNSTOPPABLE", "Unstoppable", "30 working days in a row in the office",
                         best >= UNSTOPPABLE));
 
-        int monthDays = StreakCalculator.tally(cal, Set.of(today), monthStart, today, today).days();
+        int monthDays = workingDays(monthStart, YearMonth.from(today).atEndOfMonth());
         return new Me(cur.length(), cur.todayDone(), cur.atRisk(),
                 StreakCalculator.longestRun(cal, mine, restored, monthStart, today, today), month.met(), monthDays,
                 best, rank, weekRank, nextMilestone, perfectMonths, badges, restoreInfo(userId, today, mine, restored));
