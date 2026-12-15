@@ -53,7 +53,7 @@ app:
     # Base64-encoded secret, at least 32 bytes. If empty, a random key is generated at startup
     # (sessions are invalidated on restart). Always set JWT_SECRET for shared deployments.
     secret: ${JWT_SECRET:}
-    ttl: PT8H
+    ttl: PT2H
     # Cookie "Secure" flag. Keep true; browsers accept it on http://localhost.
     cookie-secure: ${COOKIE_SECURE:true}
   storage:
@@ -78,7 +78,8 @@ app:
   streak:
     # Company holidays, comma-separated yyyy-MM-dd (e.g. 2026-01-26,2026-08-15). They are not working days:
     # they never break a streak and never count towards one. Saturdays and Sundays are always skipped.
-    holidays: ${STREAK_HOLIDAYS:}
+    # Default: 25 Dec 2026 and the 2027 Bengaluru/Mysore holidays. The STREAK_HOLIDAYS env var overrides this list.
+    holidays: ${STREAK_HOLIDAYS:2026-12-25,2027-01-15,2027-01-26,2027-03-10,2027-03-26,2027-04-07,2027-09-03,2027-10-07,2027-10-08,2027-10-29,2027-11-01}
   demo:
     # Showcase data (sample users, attendance, posts). Off by default. Credentials are written to the file below.
     enabled: ${DEMO_DATA:false}
