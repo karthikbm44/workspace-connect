@@ -30,10 +30,23 @@ export default function ZoneScan() {
   const [searchParams] = useSearchParams()
   const isCheckout = searchParams.get('mode') === 'checkout'
   const video = useRef(null)
-  const [phase, setPhase] = useState('starting') // starting | scanning | sending | done | error
+  const [phase, setPhase] = useState('starting') // starting | scanning | confirm | sending | done | error
   const [message, setMessage] = useState('')
   const [result, setResult] = useState(null)
+  const [pendingToken, setPendingToken] = useState(null)
   const [attempt, setAttempt] = useState(0)
+
+  async function submit(token) {
+    setPhase('sending')
+    try {
+      const endpoint = isCheckout ? '/api/zone/check-out' : '/api/zone/check-in'
+      setResult(await api.post(endpoint, { token }))
+      setPhase('done')
+    } catch (e) {
+      setMessage(e.message)
+      setPhase('error')
+    }
+  }
 
   useEffect(() => {
     let cancelled = false
@@ -42,6 +55,7 @@ export default function ZoneScan() {
     setPhase('starting')
     setMessage('')
     setResult(null)
+    setPendingToken(null)
 
     async function start() {
       try {
@@ -64,7 +78,13 @@ export default function ZoneScan() {
               const token = typeof text === 'string' ? tokenFromQr(text) : null
               if (token && !cancelled) {
                 camera.stop()
-                await send(token)
+                if (isCheckout) {
+                  // Ask once more before checking out; the token is only sent after the person confirms.
+                  setPendingToken(token)
+                  setPhase('confirm')
+                } else {
+                  await submit(token)
+                }
                 return
               }
             } catch {
@@ -78,23 +98,6 @@ export default function ZoneScan() {
       } catch (e) {
         if (!cancelled) {
           setMessage(cameraMessage(e))
-          setPhase('error')
-        }
-      }
-    }
-
-    async function send(token) {
-      setPhase('sending')
-      try {
-        const endpoint = isCheckout ? '/api/zone/check-out' : '/api/zone/check-in'
-        const r = await api.post(endpoint, { token })
-        if (!cancelled) {
-          setResult(r)
-          setPhase('done')
-        }
-      } catch (e) {
-        if (!cancelled) {
-          setMessage(e.message)
           setPhase('error')
         }
       }
@@ -117,6 +120,16 @@ export default function ZoneScan() {
             {phase === 'starting' ? 'Starting the camera…' : 'Point the camera at the code on the screen in the work area.'}
           </p>
         </div>
+        {phase === 'confirm' && (
+          <div className="space-y-3">
+            <p className="text-base font-semibold text-slate-800">Do you want to check out now?</p>
+            <p className="text-sm text-slate-600">The code was read. Confirm to end your day in the office.</p>
+            <div className="flex gap-2">
+              <button className={btn} onClick={() => submit(pendingToken)}>Yes, check out</button>
+              <Link to="/" className="rounded border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-100">Cancel</Link>
+            </div>
+          </div>
+        )}
         {phase === 'sending' && <p className="text-sm text-slate-600">{isCheckout ? 'Checking out…' : 'Checking in…'}</p>}
         {phase === 'done' && result && (
           <div className="space-y-2" role="status">
